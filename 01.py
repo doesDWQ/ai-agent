@@ -23,7 +23,7 @@ load_dotenv(encoding="utf-8")
 model = init_chat_model(
     model="qwen-plus",  # 模型 ID，与平台模型广场一致
     model_provider="openai",  # 表示使用「OpenAI 兼容」的 API（阿里百炼、通义等均兼容，阿里百炼不支持直接调用，需要通过OpenAI 兼容的 API 调用）
-    api_key=os.getenv("aliQwen-api"),  # 需事先 export 或在下面 load_dotenv 之后再用
+    api_key=os.getenv("hy-api"),  # 需事先 export 或在下面 load_dotenv 之后再用
     base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
 )
 
