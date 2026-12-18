@@ -48,6 +48,12 @@ def init_llm_client() -> ChatOpenAI:
         raise ValueError("环境变量 QWEN_API_KEY 未配置，请检查 .env 文件")
 
     # 创建客户端：指定用哪个模型、密钥、接口地址，以及「回复风格」相关参数。
+    init_chat_model(
+    model="hy4-flash",  # 模型 ID，与平台模型广场一致
+    model_provider="openai",  # 表示使用「OpenAI 兼容」的 API（阿里百炼、通义等均兼容，阿里百炼不支持直接调用，需要通过OpenAI 兼容的 API 调用）
+    api_key=os.getenv("hy-api"),  # 需事先 export 或在下面 load_dotenv 之后再用
+    base_url="https://tokenlink.woa.com/openapi/v1",
+)
     llm = ChatOpenAI(
         model="deepseek-v3.2",  # 模型名称（这里演示的是“DeepSeek 模型 + 阿里百炼兼容接口”）
         api_key=api_key,
