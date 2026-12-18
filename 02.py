@@ -111,18 +111,5 @@ def main():
         # 其他没预料到的错误都归到这里，避免程序静默崩溃
         logger.error(f"未知错误：{str(e)}")
 
-
-# ========== 脚本入口 ==========
-# __name__ 是 Python 给每个模块自动设置的内置变量，表示「当前模块的名字」：
-#   - 直接运行本文件时（如 python StandardDesc.py），Python 会把 __name__ 设为字符串 "__main__"（前后各两个下划线），
-#     于是下面的条件为真，会执行 main()；
-#   - 被别的文件 import 时，__name__ 是模块名（如 "01_helloworld.StandardDesc"），不等于 "__main__"，不会执行 main()，
-#     避免一导入就自动跑一遍问问题。
-#
-# 注意：必须写 "__main__" 不能写成 "main"。Python 规定「主程序」的 __name__ 就是 "__main__"，
-# 若写成 if __name__ == "main": 则条件永远为假（因为 __name__ 实际是 "__main__"），直接运行脚本时 main() 也不会被调用。
-#
-# 这里直接写 main() 即可，因为本文件的 main 是普通函数（def main），调用即执行。
-# 若 main 是异步函数（async def main），则必须写 asyncio.run(main())，否则协程不会真正运行。
 if __name__ == "__main__":
     main()
