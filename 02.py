@@ -69,7 +69,7 @@ def main():
         response = llm.invoke(question)
         logger.info(f"问题：{question}")
         logger.info(f"回答：{response.content}")  # .content 里是模型的纯文字回复
-
+logger.info(f"回答：{response.content}")  # .content 里是模型的纯文字回复
         # ----- 方式二：stream（流式，边生成边输出） -----
         # 模型边想边返回，每次返回一小段（chunk），用 for 循环一段段打印，就像打字机效果。适合长文或需要「实时看到输出」的场景。
         print("==================== 以下是流式输出（另一种调用方式）")
