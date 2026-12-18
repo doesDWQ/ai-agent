@@ -42,15 +42,8 @@ def init_llm_client() -> ChatOpenAI:
     Returns:
         ChatOpenAI: 初始化好的「对话客户端」，可以对其调用 .invoke(问题) 或 .stream(问题)。
     """
-    # 创建客户端：指定用哪个模型、密钥、接口地址，以及「回复风格」相关参数。
-    init_chat_model(
-    model="hy4-flash",  # 模型 ID，与平台模型广场一致
-    model_provider="openai",  # 表示使用「OpenAI 兼容」的 API（阿里百炼、通义等均兼容，阿里百炼不支持直接调用，需要通过OpenAI 兼容的 API 调用）
-    api_key=,  # 需事先 export 或在下面 load_dotenv 之后再用
-    base_url="https://tokenlink.woa.com/openapi/v1",
-    )
     llm = ChatOpenAI(
-        model=""hy4-flash",  # 模型名称（这里演示的是“DeepSeek 模型 + 阿里百炼兼容接口”）
+        model="hy4-flash",  # 模型名称（这里演示的是“DeepSeek 模型 + 阿里百炼兼容接口”）
         api_key=os.getenv("hy-api"),
         base_url="https://tokenlink.woa.com/openapi/v1",  # 阿里云提供的兼容 OpenAI 的地址
         temperature=0.7,  # 控制「随机程度」：0 更确定、重复性高；1 更随机、更有创意。一般 0.5～0.8 即可。
