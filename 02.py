@@ -52,7 +52,7 @@ def init_llm_client() -> ChatOpenAI:
     llm = ChatOpenAI(
         model=""hy4-flash",  # 模型名称（这里演示的是“DeepSeek 模型 + 阿里百炼兼容接口”）
         api_key=os.getenv("hy-api"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",  # 阿里云提供的兼容 OpenAI 的地址
+        base_url="https://tokenlink.woa.com/openapi/v1",  # 阿里云提供的兼容 OpenAI 的地址
         temperature=0.7,  # 控制「随机程度」：0 更确定、重复性高；1 更随机、更有创意。一般 0.5～0.8 即可。
         max_tokens=2048,  # 单次回复最多生成多少个 token（约等于字数），防止回复过长或超限。
     )
