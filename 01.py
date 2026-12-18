@@ -18,7 +18,6 @@ from langchain.chat_models import (
 
 load_dotenv(encoding="utf-8")
 
-print(os.getenv("hy-api"))
 
 # ========== 2. 实例化模型并调用 ==========
 # 关键字参数：k1=v1, k2=v2 的形式（比如这种写法：model="qwen-plus"，就是关键字参数），顺序可打乱，可读性更好
