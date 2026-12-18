@@ -31,22 +31,6 @@ model = init_chat_model(
 print(model.invoke("你是谁").content)
 
 print("*" * 50)
-
-# 若不写 model_provider="openai"，会报错：
-# ValueError: Unable to infer model provider for model='qwen-plus', please specify model_provider directly.
-# 原因：qwen-plus 等名称无法自动推断厂商，必须显式指定。
-# 对比 0.3：0.3 用 ChatOpenAI 类，类名已表示「OpenAI 兼容」，故无需 model_provider。
-
-# 同一个系统里面，可以同时存在多个模型，比如
-model2 = init_chat_model(
-    model="deepseek-v3",
-    model_provider="openai",
-    api_key=os.getenv("QWEN_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
-)
-
-print(model2.invoke("你是谁").content)
-
 """
 【输出示例】
 你好！我是通义千问（Qwen），阿里巴巴集团旗下的超大规模语言模型。我能够回答问题、创作文字，比如写故事、写公文、写邮件、写剧本、逻辑推理、编程等等，还能表达观点，玩游戏等。如果你有任何问题或需要帮助，欢迎随时告诉我！😊
